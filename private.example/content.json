@@ -1,0 +1,54 @@
+{
+  "_comment": "DUMMY data for tests and as a template. Copy to private/content.json and replace with real data. private/ is never committed.",
+  "showRealName": true,
+  "displayName": "Testy",
+  "fullName": "Testy McFixture",
+  "headline": "ML Engineer · 5+ years",
+  "level": 5,
+  "summary": "Example summary. Builds **production ML systems** and ships them. Replace this text with your own.",
+  "leakTerms": ["Testy McFixture", "Example Corp"],
+  "stats": [
+    { "value": "$1M", "label": "example annual savings" },
+    { "value": "+10%", "label": "example throughput gain" },
+    { "value": "90%", "label": "example containment rate" },
+    { "value": "12", "label": "example test count" }
+  ],
+  "experience": [
+    {
+      "org": "Example Corp",
+      "role": "Senior Example Engineer",
+      "start": "Jan 2023",
+      "end": "Present",
+      "groups": [
+        {
+          "title": "Team A",
+          "subtitle": "What this team does",
+          "bullets": ["Built an **example system** that did a thing", "Improved something by **20%**"]
+        }
+      ]
+    },
+    {
+      "org": "Sample Labs",
+      "role": "Associate",
+      "start": "Jun 2020",
+      "end": "Dec 2022",
+      "groups": [{ "bullets": ["Did **sample work** with measurable impact"] }]
+    }
+  ],
+  "projectExtras": {
+    "pokesage": ["Example private detail about the project (**hidden until unlock**)"]
+  },
+  "skills": [
+    { "group": "Languages", "items": ["Python", "SQL"] },
+    { "group": "ML + serving", "items": ["PyTorch", "vLLM"] }
+  ],
+  "education": [
+    { "school": "Example University", "degree": "B.Sc. Example Studies", "start": "2016", "end": "2020", "notes": ["Example honour"] }
+  ],
+  "contact": {
+    "email": "testy@example.com",
+    "linkedin": "https://www.linkedin.com/in/example/",
+    "github": "https://github.com/5m0k3"
+  },
+  "resumeFileName": "5m0k3_resume.pdf"
+}

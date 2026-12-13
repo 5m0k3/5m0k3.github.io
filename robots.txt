@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+# Pages carry <meta name="robots" content="noindex">; crawling stays allowed so link previews work and the noindex is seen.

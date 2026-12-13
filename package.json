@@ -1,0 +1,23 @@
+{
+  "name": "5m0k3.github.io",
+  "private": true,
+  "type": "module",
+  "description": "Portfolio: public projects + an encrypted resume vault (static, GitHub Pages).",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "setup": "node scripts/keys.mjs setup && npm run hooks --silent",
+    "build": "node scripts/build.mjs",
+    "update-resume": "node scripts/update-resume.mjs",
+    "keys": "node scripts/keys.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node scripts/test-crypto.mjs && node scripts/test-strip-phone.mjs",
+    "analytics": "node scripts/analytics.mjs",
+    "hooks": "git config core.hooksPath .githooks && echo '  ✓ pre-commit leak check enabled'",
+    "preview": "node scripts/preview.mjs"
+  },
+  "devDependencies": {
+    "mupdf": "^1.28.6"
+  }
+}

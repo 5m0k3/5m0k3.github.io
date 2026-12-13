@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="gc" content="">
+  <title>5m0k3 · ML Engineer</title>
+  <meta name="description" content="5m0k3: ML engineer building agentic GenAI, RAG and fast LLM serving. Projects: PokéSage, cache-maxxing.">
+  <meta name="theme-color" content="#0E1A12">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="5m0k3 · ML Engineer">
+  <meta property="og:description" content="Agentic GenAI, RAG, fine-tuning and LLM serving. Projects: PokéSage, cache-maxxing.">
+  <meta property="og:image" content="https://5m0k3.github.io/img/og.png">
+  <meta property="og:url" content="https://5m0k3.github.io/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/silkscreen-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/theme.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+
+<header class="hud" id="top">
+  <div class="hud-main">
+    <p class="kicker">PLAYER 1</p>
+    <h1 class="logo">5M0K3<span class="caret" aria-hidden="true"></span></h1>
+    <p class="class-line"><span class="px">CLASS</span> ML ENGINEER</p>
+    <p class="tagline">Agentic GenAI, RAG, fine-tuning and LLM serving. I like making small models fast, cheap and reliable.</p>
+  </div>
+  <div class="hud-side">
+    <nav class="menu" aria-label="Sections">
+      <ul id="menu">
+        <li><a href="#projects">PROJECTS</a></li>
+        <li><a href="#other-work">OTHER WORK</a></li>
+        <li><a href="#access" id="menu-access">ACCESS</a></li>
+      </ul>
+    </nav>
+    <div class="hud-actions">
+      <a class="btn" href="https://github.com/5m0k3" rel="noopener noreferrer">GITHUB</a>
+      <button class="btn" id="theme-toggle" type="button" aria-pressed="false">LIGHT: OFF</button>
+    </div>
+    <p class="hint" aria-hidden="true">PRESS START <span class="kbd">J</span>/<span class="kbd">K</span></p>
+  </div>
+</header>
+
+<!-- Shown only after a valid key unlocks the vault. Filled by js/app.js from decrypted data. -->
+<section id="unlocked" class="unlocked-strip" hidden aria-label="Private view">
+  <p class="strip-title"><span class="dot" aria-hidden="true"></span>VAULT UNLOCKED</p>
+  <nav class="tabs" aria-label="Private sections">
+    <a href="#projects">PROJECTS</a>
+    <a href="#v-education">EDUCATION</a>
+    <a href="#v-experience">EXPERIENCE</a>
+    <a href="#v-skills">SKILLS</a>
+    <a href="#v-save">RESUME PDF</a>
+  </nav>
+  <div class="strip-actions">
+    <button class="btn" id="copy-link" type="button">COPY PRIVATE LINK</button>
+    <button class="btn ghost" id="lock-again" type="button">LOCK</button>
+  </div>
+  <p class="strip-msg" id="copy-msg" role="status" aria-live="polite"></p>
+</section>
+
+<main id="main">
+  <section id="v-summary" class="vault-section" hidden></section>
+
+  <section id="projects" class="section" aria-labelledby="projects-h">
+    <h2 class="section-h" id="projects-h"><span class="h-plain">PROJECTS</span> <span class="h-game">// CARTRIDGES</span></h2>
+
+    <!-- ===================== PokéSage ===================== -->
+    <article class="cart panel" id="pokesage" aria-labelledby="ps-title">
+      <header class="cart-head">
+        <span class="cart-no">CART 01</span>
+        <h3 id="ps-title">PokéSage</h3>
+        <span class="stars" data-stars="pokesage" hidden></span>
+        <a class="btn small" href="https://github.com/5m0k3/pokesage" rel="noopener noreferrer">REPO</a>
+      </header>
+      <p class="cart-q">Can a small 9B open model become a fast, reliable domain expert, and what does fine-tuning buy once you already have search and tool-using agents?</p>
+
+      <div class="cart-grid">
+        <div class="cart-text">
+          <p>Pokémon is a sneaky-hard LLM benchmark: thirty years of releases means constant <em>version drift</em>, real questions mix wiki prose with strict databases and exact battle formulas, and every answer has an objective ground truth.</p>
+          <p>On <strong>Qwen3.5-9B</strong> I built four progressively smarter systems, from closed-book up to a LangGraph multi-agent team, backed by a local knowledge base: <span class="num">70,312</span> wiki chunks, a <span class="num">1.13M</span>-row DuckDB and <span class="num">16</span> exact tools. Then one LoRA fine-tune (about <span class="num">$28</span> of rented GPU in total) and a merged FP8 + MTP serving stack on a single L40S.</p>
+          <ul class="facts">
+            <li><span class="fact-v">84%</span><span>fine-tuned single-loop agent nearly matches the base multi-agent graph (85%) at <strong>~8× lower cost</strong> ($0.35 vs $2.71 per 1k queries)</span></li>
+            <li><span class="fact-v">2–10×</span><span>fewer output tokens on every system after fine-tuning, without losing accuracy</span></li>
+            <li><span class="fact-v">44→96</span><span>tok/s single-user decode with merged weights + FP8 + MTP speculative decoding</span></li>
+            <li><span class="fact-v">−39%</span><span>weight memory, <strong>+30%</strong> KV-cache capacity on the same 48 GB GPU</span></li>
+          </ul>
+        </div>
+
+        <div class="cart-charts">
+          <figure class="chart" aria-labelledby="c1-cap">
+            <figcaption id="c1-cap">ACCURACY BY ARCHITECTURE <span>base model</span></figcaption>
+            <div class="bars" role="list">
+              <div class="bar" role="listitem"><span class="b-l">S0 closed-book</span><span class="b-t"><span class="b-f" data-v="18"></span></span><span class="b-v">18%</span></div>
+              <div class="bar" role="listitem"><span class="b-l">S1 single-pass RAG</span><span class="b-t"><span class="b-f" data-v="70"></span></span><span class="b-v">70%</span></div>
+              <div class="bar" role="listitem"><span class="b-l">S2 ReAct + 16 tools</span><span class="b-t"><span class="b-f" data-v="76"></span></span><span class="b-v">76%</span></div>
+              <div class="bar hi" role="listitem"><span class="b-l">S3 multi-agent graph</span><span class="b-t"><span class="b-f" data-v="85"></span></span><span class="b-v">85%</span></div>
+            </div>
+          </figure>
+          <figure class="chart" aria-labelledby="c2-cap">
+            <figcaption id="c2-cap">S3 WAIT PER ANSWER <span>median, one user</span></figcaption>
+            <div class="bars" role="list">
+              <div class="bar" role="listitem"><span class="b-l">Base</span><span class="b-t"><span class="b-f" data-v="100"></span></span><span class="b-v">273 s</span></div>
+              <div class="bar" role="listitem"><span class="b-l">+ LoRA fine-tune</span><span class="b-t"><span class="b-f" data-v="25.6"></span></span><span class="b-v">70 s</span></div>
+              <div class="bar" role="listitem"><span class="b-l">+ merge, FP8, MTP</span><span class="b-t"><span class="b-f" data-v="12.5"></span></span><span class="b-v">34 s</span></div>
+              <div class="bar hi" role="listitem"><span class="b-l">+ selective thinking</span><span class="b-t"><span class="b-f" data-v="7"></span></span><span class="b-v">19 s</span></div>
+            </div>
+            <p class="chart-note"><strong>14.2× faster</strong> at the same accuracy (84–85%)</p>
+          </figure>
+        </div>
+      </div>
+
+      <figure class="pipeline" aria-labelledby="pipe-cap">
+        <figcaption id="pipe-cap">S3 MULTI-AGENT GRAPH</figcaption>
+        <ol class="pipe">
+          <li class="node">Router<small>type, game, scope</small></li>
+          <li class="node">Planner<small>split into steps</small></li>
+          <li class="node group">
+            <span class="group-l">Specialists ×4 <small>in parallel</small></span>
+            <span class="sub">Data</span><span class="sub">Calculator</span><span class="sub">Knowledge</span><span class="sub">Strategist</span>
+          </li>
+          <li class="node">Composer<small>cited answer</small></li>
+          <li class="node accent">Critic<small>checks, sends back ≤2×</small></li>
+        </ol>
+      </figure>
+
+      <div class="vault-slot" data-vault-slot="pokesage" hidden></div>
+
+      <footer class="cart-foot">
+        <ul class="tags" aria-label="Stack">
+          <li>Qwen3.5-9B</li><li>LangGraph</li><li>vLLM</li><li>LoRA SFT</li><li>distillation</li><li>FP8 W8A8</li><li>MTP spec-decode</li><li>DuckDB</li><li>LanceDB</li><li>BM25 + dense + RRF</li>
+        </ul>
+        <a class="more" href="https://github.com/5m0k3/pokesage#readme" rel="noopener noreferrer">Full write-up with charts ▸</a>
+      </footer>
+    </article>
+
+    <!-- ===================== cache-maxxing ===================== -->
+    <article class="cart panel" id="cache-maxxing" aria-labelledby="cm-title">
+      <header class="cart-head">
+        <span class="cart-no">CART 02</span>
+        <h3 id="cm-title">cache-maxxing</h3>
+        <span class="stars" data-stars="cache-maxxing" data-fallback="100+">★ 100+</span>
+        <a class="btn small" href="https://github.com/5m0k3/cache-maxxing" rel="noopener noreferrer">REPO</a>
+      </header>
+      <p class="cart-q">See when Claude's prompt cache expires, and what your next message will cost, before you send it.</p>
+      <div class="cart-grid">
+        <div class="cart-text">
+          <p>A Claude Code plugin for the desktop app, VS Code and the terminal. Claude keeps a chat "warm" only for a while; wait too long and the next message re-reads the whole history at full price, <strong>up to 80× more quota</strong> than a normal reply. The bar above the chat box makes that visible before you hit Send.</p>
+          <ul class="facts compact">
+            <li><span class="fact-v">⏱</span><span>live countdown that survives restarts, sleep and switching chats</span></li>
+            <li><span class="fact-v">$</span><span>next-message cost in dollars or "× more", plus how full the chat is</span></li>
+            <li><span class="fact-v">↻</span><span><code>/cmaxx-handoff</code>: Haiku writes a briefing so a fresh chat picks up without the rebuild spike</span></li>
+            <li><span class="fact-v">⌂</span><span>local by default: the bar sends nothing anywhere and never calls a model</span></li>
+          </ul>
+        </div>
+        <figure class="lcd" aria-label="Example status bar states">
+          <figcaption>STATUS BAR</figcaption>
+          <p class="lcd-row"><span class="led g" aria-label="green"></span>48 min left · next ≈ $0.01 · 50K / 1M · keep going</p>
+          <p class="lcd-row"><span class="led y" aria-label="yellow"></span>12:30 left · now $0.05, later $1.82 (40×) · reply soon</p>
+          <p class="lcd-row"><span class="led r" aria-label="red"></span>expired · next ≈ $2.32 (40×) · /cmaxx-handoff saves 232K tokens</p>
+        </figure>
+      </div>
+      <footer class="cart-foot">
+        <ul class="tags" aria-label="Stack"><li>TypeScript</li><li>Claude Code plugin</li><li>hooks</li><li>prompt caching</li><li>Haiku</li><li>MIT</li></ul>
+      </footer>
+    </article>
+
+    <!-- ===================== lot-map (contribution) ===================== -->
+    <article class="cart panel small-cart" id="lot-map" aria-labelledby="lm-title">
+      <header class="cart-head">
+        <span class="cart-no">SIDE QUEST</span>
+        <h3 id="lm-title">lot-map <small>contribution</small></h3>
+        <span class="stars" data-stars="lot-map" data-fallback="1.3K+">★ 1.3K+</span>
+        <a class="btn small" href="https://github.com/alexeyw/lot-map" rel="noopener noreferrer">REPO</a>
+      </header>
+      <p>A live map of Claude Code's work in a pane beside the chat. In VS Code the pane sits at a third of the panel's height, so the map didn't fit. I added <strong>Zoom out / Zoom in</strong> (six widths, 160–400 px, or fit to pane) and <strong>Hide / Show map</strong> buttons on the "line of now", remembered between sessions, with tests. Merged upstream as <a href="https://github.com/alexeyw/lot-map/pull/57" rel="noopener noreferrer">#57</a>.</p>
+      <ul class="tags" aria-label="Stack"><li>TypeScript</li><li>TSX</li><li>Claude Code mod</li><li>VS Code</li></ul>
+    </article>
+  </section>
+
+  <section id="other-work" class="section" aria-labelledby="ow-h">
+    <h2 class="section-h" id="ow-h"><span class="h-plain">OTHER WORK</span> <span class="h-game">// ARCADE</span></h2>
+    <div class="arcade">
+      <article class="panel row">
+        <h3>Global Wheat Detection <small>Kaggle · 2020</small></h3>
+        <p>Two end-to-end PyTorch pipelines (train, cross-validation, inference) for detecting wheat heads: <strong>YOLOv5</strong> and <strong>EfficientDet-D5</strong> at 1024². Mixup, Mosaic and Mixup-Mosaic augmentation, 5-fold CV stratified by source, test-time augmentation, NMS / Weighted Boxes Fusion ensembling and multi-round pseudo-labelling.</p>
+        <p class="row-links"><a href="https://github.com/5m0k3/gwd-yolov5-pytorch" rel="noopener noreferrer">YOLOv5 repo ▸</a> <a href="https://github.com/5m0k3/gwd-efficientdet-pytorch" rel="noopener noreferrer">EfficientDet repo ▸</a></p>
+        <ul class="tags"><li>PyTorch</li><li>YOLOv5</li><li>EfficientDet</li><li>Albumentations</li><li>WBF</li><li>pseudo-labelling</li></ul>
+      </article>
+      <article class="panel row">
+        <h3>OSIC Pulmonary Fibrosis <small>Kaggle · 2020</small></h3>
+        <p>Predicting lung-function decline from DICOM scans plus tabular data. Lung segmentation and five hand-engineered 3D features (e.g. chest volume by integrating over slices with voxel spacing), an <strong>EfficientNet-B5</strong> image model and a small quantile-regression net trained with pinball loss, whose quantile spread is the uncertainty, ensembled.</p>
+        <p class="row-links"><a href="https://github.com/5m0k3/osic-pulmonary-fibrosis-tf" rel="noopener noreferrer">Repo ▸</a></p>
+        <ul class="tags"><li>TensorFlow</li><li>EfficientNet</li><li>DICOM</li><li>feature engineering</li><li>quantile regression</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="v-education" class="vault-section" hidden></section>
+  <section id="v-experience" class="vault-section" hidden></section>
+  <section id="v-skills" class="vault-section" hidden></section>
+  <section id="v-save" class="vault-section" hidden></section>
+
+  <section id="access" class="lock-strip panel" aria-labelledby="lock-h">
+    <h2 id="lock-h" class="lock-h"><span class="lock-ico" aria-hidden="true"></span>LOCKED <span class="h-plain-sm">experience · skills · education · resume PDF</span></h2>
+    <p class="lock-p" id="lock-p">These open with the private link from my resume.</p>
+    <form id="key-form" class="key-form" autocomplete="off" novalidate>
+      <label for="key-input" class="sr-only">Private link or key</label>
+      <input id="key-input" name="k" type="text" inputmode="url" spellcheck="false" placeholder="paste private link or key">
+      <button class="btn" type="submit">INSERT KEY</button>
+    </form>
+    <p class="lock-status" id="lock-status" role="status" aria-live="polite"></p>
+    <p class="lock-req">No link? Ask on <a href="https://github.com/5m0k3" rel="noopener noreferrer">GitHub @5m0k3</a>.</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="secnote">
+    <button type="button" class="secnote-btn" id="secnote-btn" aria-describedby="secnote-tip" aria-expanded="false">
+      <span class="lock-ico small" aria-hidden="true"></span><span id="secnote-line">Locked sections are end-to-end encrypted · AES-256</span>
+    </button>
+    <div role="tooltip" id="secnote-tip" class="tip">
+      <span id="secnote-text">AES-256-GCM, key-committing, a fresh key for every file. The key lives only in a private link and never reaches any server. Without it, this page holds nothing private.</span>
+    </div>
+  </div>
+  <p class="foot-r">5m0k3 · static, no cookies · <a href="#top">top ▴</a></p>
+</footer>
+</body>
+</html>

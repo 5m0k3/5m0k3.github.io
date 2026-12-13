@@ -1,0 +1,8 @@
+# Never commit: plaintext resume data, the PDF, keys and links.
+private/
+*.pdf
+!private.example/*.pdf
+node_modules/
+.DS_Store
+*.tmp
+*.bundle
